@@ -493,17 +493,6 @@
         <div id="evaluations-cited"></div>
       </section>
 
-      <section id="methods-considered">
-        <h3>Methods Considered</h3>
-        <p>
-          This is not a comprehensive list (see the <a
-          href="https://www.w3.org/TR/did-spec-registries/">DID
-          Specification Registries</a> for a current list of registered
-          Methods). Rather, this section aggregates the methods used in
-          Example Assessments of current criteria for easy reference.
-        </p>
-        <div id="methods-considered-table"></div>
-      </section>
       <section id="criteria-and-criterion">
         <h3>Criteria and Criterion</h3>
         <p>
@@ -557,9 +546,90 @@
           <section id="methods-considered-table-definition">
             <h4>Methods Considered</h4>
             <h5>Scope & Purpose</h5>
+            <p>
+              This metadata table aggregates the methods used in Example
+              Assessments of current criteria. Methods not used in Example
+              Assessments SHOULD NOT be included.
+            </p>
             <h5>Fields</h5>
-            <h5>Location in Specification</h5> 
+            <table class="simple">
+              <thead>
+                <tr>
+                  <th scope="col">Field Name</th>
+                  <th scope="col">Data Type</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" id="methods-considered-method"><code>method</code></th>
+                  <td>string</td>
+                  <td>
+                    The DID method label, such as <code>did:web</code>. Also
+                    used as the fragment identifier that Example Assessments
+                    link to.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" id="methods-considered-specification"><code>specification</code></th>
+                  <td>string or Link object</td>
+                  <td>
+                    The DID method specification considered, linked as it
+                    stood at the time of the assessment.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" id="methods-considered-network"><code>network</code></th>
+                  <td>string or Link object</td>
+                  <td>
+                    The communications mechanism through which DID operations
+                    (create, read, update, and deactivate) are communicated.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" id="methods-considered-registry"><code>registry</code></th>
+                  <td>string or Link object</td>
+                  <td>
+                    The state management substrate of the method's Verifiable
+                    Data Registry.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              A Link object has a required <code>name</code> (string), an
+              optional <code>url</code> (string, the hyperlink for
+              <code>name</code>), and an optional <code>note</code> (string,
+              text shown after the link).
+            </p>
+            <h5>Location in Specification</h5>
+            <p>
+              The table is published in the
+              <a href="#methods-considered">Methods Considered</a> section.
+              Each row's anchor is its <code>method</code> value, so Example
+              Assessments can link to a method with a fragment such as
+              <code>#did:web</code>. The policies for entries are in
+              <a href="#methods-considered-metadata">Methods Considered</a>
+              under Metadata Tables.
+            </p>
             <h5>Data Source</h5>
+            <p>
+              Each method is stored as its own JSON file in
+              <a href="https://github.com/w3c/did-rubric/tree/main/rubric/methodsConsidered"><code>rubric/methodsConsidered/</code></a>
+              in the <a href="https://github.com/w3c/did-rubric">GitHub
+              repository</a>, named after the method without its
+              <code>did:</code> prefix (for example, <code>web.json</code>).
+              Running <code>npm run generate-rubric</code> in
+              <a href="https://github.com/w3c/did-rubric/tree/main/tooling"><code>tooling/</code></a>
+              combines these files into
+              <code>rubric/methodsConsidered.js</code> (a generated file, not
+              committed to the repository),
+              from which
+              <a href="https://github.com/w3c/did-rubric/blob/main/tooling/src/render-methods.js"><code>tooling/src/render-methods.js</code></a>
+              renders the table
+              when the specification loads. To add or change a method, edit
+              its JSON file and regenerate.
+            </p>
           </section>
           <section id="evaluations-cited-table-definition">
             <h4>Evaluations Cited</h4>
@@ -1333,8 +1403,17 @@ Reuse of identifiers
       </section>
     </section> <!-- Registration Process -->
 
-    <section id="methods-considered-table">
+    <section id="methods-considered">
       <h2>Methods Considered</h2>
+      <p>
+          This is not a comprehensive list (see the <a
+          href="https://www.w3.org/TR/did-spec-registries/">DID
+          Specification Registries</a> for a current list of registered
+          Methods). Rather, this section aggregates the methods used in
+          Example Assessments of current criteria for easy reference.
+      </p>
+      <!-- Table rendered by tooling/src/render-methods.js -->
+      <div id="methods-considered-table"></div>
     </section>
 
     <section id="evaluations-cited-table">
