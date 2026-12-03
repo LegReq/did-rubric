@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "path";
 import Ajv from "ajv";
 import yaml from "js-yaml";
-import { CRITERIA_ROOT, RUBRIC_OUTLINE_FILE, loadAllCriteria, readJson } from "./utils.js";
+import { CRITERIA_ROOT, METHODS_ROOT, RUBRIC_OUTLINE_FILE, loadAllCriteria, readJson, isJsonFile } from "./utils.js";
 
 async function validateRubric() {
   // Ensure criteria root exists
@@ -46,6 +46,31 @@ async function validateRubric() {
   }
 
   console.log(`✅ Schema validation passed: All ${Object.keys(criteriaIndex).length} criteria are valid.`);
+
+  // Validate each methods considered entry against its schema
+  const methodSchema = yaml.load(await fs.readFile(path.join(process.cwd(), "src/did-method.yml"), "utf8"));
+  const validateMethod = ajv.compile(methodSchema);
+  const methodFiles = (await fs.readdir(METHODS_ROOT)).filter(isJsonFile);
+  const invalidMethods = [];
+  for (const filename of methodFiles) {
+    const method = await readJson(path.join(METHODS_ROOT, filename));
+    if (!validateMethod(method)) {
+      invalidMethods.push({ filename, errors: validateMethod.errors });
+    }
+  }
+
+  if (invalidMethods.length > 0) {
+    console.error(`\n❌ Schema validation failed: ${invalidMethods.length} methods are invalid:`);
+    for (const { filename, errors } of invalidMethods) {
+      console.error(`  - ${filename}`);
+      for (const error of errors) {
+        console.error(`    ${error.instancePath || "/"} ${error.message}`);
+      }
+    }
+    process.exit(1);
+  }
+
+  console.log(`✅ Schema validation passed: All ${methodFiles.length} methods are valid.`);
 
   // Load template
   const template = await readJson(RUBRIC_OUTLINE_FILE);

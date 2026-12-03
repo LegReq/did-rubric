@@ -1,0 +1,39 @@
+---
+title: DID Method Considered Entry
+description: This schema defines the shape of entries in the Methods Considered table of the DID rubric
+type: object
+additionalProperties: false
+required:
+  - method
+  - specification
+  - network
+  - registry
+properties:
+  method:
+    description: https://www.w3.org/TR/did-rubric/#methods-considered-method
+    type: string
+    pattern: "^did:"
+  specification:
+    description: https://www.w3.org/TR/did-rubric/#methods-considered-specification
+    $ref: "#/$defs/stringOrLink"
+  network:
+    description: https://www.w3.org/TR/did-rubric/#methods-considered-network
+    $ref: "#/$defs/stringOrLink"
+  registry:
+    description: https://www.w3.org/TR/did-rubric/#methods-considered-registry
+    $ref: "#/$defs/stringOrLink"
+$defs:
+  stringOrLink:
+    oneOf:
+      - type: string
+      - type: object
+        additionalProperties: false
+        required:
+          - name
+        properties:
+          name:
+            type: string
+          url:
+            type: string
+          note:
+            type: string
